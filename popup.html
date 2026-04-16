@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site to App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0d0f;
+      --surface: #16171a;
+      --surface2: #1e1f24;
+      --border: #2a2b31;
+      --accent: #7cffd4;
+      --accent2: #5b8fff;
+      --text: #e8e9f0;
+      --muted: #6b6d7a;
+      --danger: #ff6b6b;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 340px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      overflow: hidden;
+    }
+
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 28px;
+      height: 28px;
+      background: var(--accent);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo svg { width: 16px; height: 16px; }
+
+    .header-text h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+
+    .header-text p {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .body { padding: 18px 20px; }
+
+    /* Site preview card */
+    .site-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .site-favicon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .site-favicon img { width: 24px; height: 24px; object-fit: contain; }
+
+    .site-info { flex: 1; min-width: 0; }
+
+    .site-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .site-url {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Form fields */
+    .field { margin-bottom: 14px; }
+
+    .field label {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      padding: 9px 12px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus { border-color: var(--accent); }
+
+    .field input::placeholder { color: var(--muted); }
+
+    /* Color picker row */
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .color-row input[type="color"] {
+      width: 36px;
+      height: 36px;
+      padding: 2px;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .color-row input[type="text"] { flex: 1; }
+
+    /* Options toggles */
+    .options-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .toggle-btn {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      padding: 8px 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .toggle-btn svg { width: 16px; height: 16px; opacity: 0.5; transition: opacity 0.15s; }
+
+    .toggle-btn.active {
+      background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .toggle-btn.active svg { opacity: 1; }
+
+    /* Install button */
+    .install-btn {
+      width: 100%;
+      background: var(--accent);
+      border: none;
+      border-radius: 9px;
+      color: #000;
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      letter-spacing: 0.2px;
+      transition: all 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .install-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .install-btn:active { transform: translateY(0); filter: brightness(0.95); }
+
+    .install-btn svg { width: 16px; height: 16px; }
+
+    .install-btn.loading .btn-label { opacity: 0; }
+    .install-btn.loading::after {
+      content: '';
+      position: absolute;
+      width: 18px; height: 18px;
+      border: 2px solid rgba(0,0,0,0.3);
+      border-top-color: #000;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0;
+    }
+
+    /* Installed apps list */
+    .section-title {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+    }
+
+    .apps-list { display: flex; flex-direction: column; gap: 6px; }
+
+    .app-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.15s;
+    }
+
+    .app-item:hover { border-color: var(--border); }
+
+    .app-item-icon {
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      background: var(--surface2);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .app-item-icon img { width: 20px; height: 20px; object-fit: contain; }
+
+    .app-item-info { flex: 1; min-width: 0; }
+
+    .app-item-name {
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-item-url {
+      font-size: 9px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .app-item-actions { display: flex; gap: 4px; }
+
+    .icon-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .icon-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+    .icon-btn.danger:hover { border-color: var(--danger); color: var(--danger); }
+    .icon-btn svg { width: 13px; height: 13px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--surface2);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-size: 11px;
+      padding: 8px 14px;
+      opacity: 0;
+      transition: all 0.2s;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 12px 0;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">
+    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="1" width="6" height="6" rx="1.5" fill="#0d0d0f"/>
+      <rect x="9" y="1" width="6" height="6" rx="1.5" fill="#0d0d0f"/>
+      <rect x="1" y="9" width="6" height="6" rx="1.5" fill="#0d0d0f"/>
+      <rect x="9" y="9" width="6" height="6" rx="1.5" fill="#0d0d0f" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="header-text">
+    <h1>Site to App</h1>
+    <p>Install any website as desktop app</p>
+  </div>
+</div>
+
+<div class="body">
+
+  <!-- Current site card -->
+  <div class="site-card" id="siteCard">
+    <div class="site-favicon" id="faviconWrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b6d7a" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+    </div>
+    <div class="site-info">
+      <div class="site-name" id="siteName">Loading…</div>
+      <div class="site-url" id="siteUrl">—</div>
+    </div>
+  </div>
+
+  <!-- App name field -->
+  <div class="field">
+    <label>App Name</label>
+    <input type="text" id="appName" placeholder="e.g. Gmail" />
+  </div>
+
+  <!-- Theme color -->
+  <div class="field">
+    <label>Theme Color</label>
+    <div class="color-row">
+      <input type="color" id="colorPicker" value="#7cffd4" />
+      <input type="text" id="colorText" value="#7cffd4" placeholder="#000000" />
+    </div>
+  </div>
+  <!-- Install button -->
+  <button class="install-btn" id="installBtn">
+    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+    </svg>
+    <span class="btn-label">Download App Launcher</span>
+  </button>
+
+  <div class="divider"></div>
+
+  <!-- Installed apps -->
+  <div class="section-title">Installed Apps</div>
+  <div class="apps-list" id="appsList">
+    <div class="empty-state">No apps installed yet</div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="popup.js"></script>
+</body>
+</html>

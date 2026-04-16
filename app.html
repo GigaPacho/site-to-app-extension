@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loading…</title>
+  <link id="manifest-link" rel="manifest" />
+  <meta id="theme-color-meta" name="theme-color" content="#000000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: #0d0d0f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 20px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: #e8e9f0;
+    }
+    .icon {
+      width: 72px; height: 72px;
+      border-radius: 18px;
+      background: #16171a;
+      border: 1px solid #2a2b31;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .icon img { width: 48px; height: 48px; object-fit: contain; }
+    .name { font-size: 18px; font-weight: 700; }
+    .spinner {
+      width: 24px; height: 24px;
+      border: 2px solid #2a2b31;
+      border-top-color: #7cffd4;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="icon"><img id="fav" src="" alt="" /></div>
+  <div class="name" id="nm">Loading…</div>
+  <div class="spinner"></div>
+  <script src="app.js"></script>
+</body>
+</html>
